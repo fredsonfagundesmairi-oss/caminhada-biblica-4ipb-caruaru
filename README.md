@@ -15,3 +15,6 @@ aniversariantes, agenda, galeria dos pastores e fotos da igreja.
   aparelho após a primeira leitura de cada capítulo.
 - Publicação: subir esta pasta para um repositório e importar na Vercel como
   projeto estático (preset Other). Não publicado ainda.
+- Exposições por livro em `series-expositivas.js` (Augustus Nicodemus/PIPR e
+  Hernandes Dias Lopes/IPP): bloco "Exposição do livro" ao final do capítulo
+  e das leituras dos planos, só por link para o YouTube.
