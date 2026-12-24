@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="app-icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="app-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261224-seta-menu">
+<link rel="stylesheet" href="styles.css?v=20261224-confessionais">
 </head>
 <body>
 <div class="faixa-logo">
@@ -50,6 +50,7 @@
     <button data-ir="hoje" type="button"><span class="menu-icone">☀️</span>Hoje</button>
     <button data-ir="livre" type="button"><span class="menu-icone">📖</span>Bíblia livre</button>
     <button data-ir="hinario" type="button"><span class="menu-icone">🎵</span>Hinário Novo Cântico</button>
+    <button data-ir="confessionais" type="button"><span class="menu-icone">📜</span>Documentos confessionais</button>
     <button data-ir="planos" type="button"><span class="menu-icone">🗂️</span>Outros planos</button>
     <button data-ir="agenda" type="button"><span class="menu-icone">🗓️</span>Agenda</button>
     <button data-ir="aniversariantes" type="button"><span class="menu-icone">🎂</span>Aniversariantes</button>
@@ -135,6 +136,19 @@
       <span>🎵 Hinário Novo Cântico</span>
       <button class="primario" data-abrir="hinario" type="button">Abrir hinário</button>
     </div>
+  </section>
+
+
+  <section id="confessionais" class="secao">
+    <h2>Documentos confessionais</h2>
+    <p>Credo, Confissão e Catecismos de Westminster, Manual Presbiteriano, Constituição, MUSI e Código de Disciplina da IPB. Busque por tema ou palavra-chave em todos eles.</p>
+    <form id="busca-conf-form" class="busca">
+      <input id="busca-conf" type="search" placeholder="Ex.: batismo, disciplina, sábado, dízimo…" aria-label="Buscar nos documentos confessionais">
+      <button class="primario" type="submit">Buscar</button>
+    </form>
+    <div id="resultados-conf"></div>
+    <div id="lista-conf"></div>
+    <div id="conteudo-conf"></div>
   </section>
 
   <section id="planos" class="secao">
@@ -283,8 +297,8 @@
   <p class="credito">Vídeos de introdução dos livros: Projeto Bíblico (BibleProject em português), apenas por link para o YouTube.</p>
 </footer>
 
-<script src="data.js?v=20261224-seta-menu"></script>
-<script src="hymns.js?v=20261224-seta-menu"></script>
-<script src="app.js?v=20261224-seta-menu"></script>
+<script src="data.js?v=20261224-confessionais"></script>
+<script src="hymns.js?v=20261224-confessionais"></script>
+<script src="app.js?v=20261224-confessionais"></script>
 </body>
 </html>

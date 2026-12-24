@@ -299,3 +299,10 @@ button,.botao{transition:transform .12s ease,border-color .15s ease,background-c
 .cartao-acoes a.acao-icone img{width:34px;height:34px;object-fit:contain;display:block}
 .icone-inline{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.18em}
 .parabens{font-size:1.05rem;line-height:1;padding:.32em .5em}
+
+.conf-doc{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:left;margin:.35rem 0;padding:.7rem .9rem;border-radius:999px}
+.conf-resultado{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.7rem .9rem;border-radius:14px;background:#ffffff url('fundo-cartao.png') 0 0/48px 48px repeat}
+.conf-resultado strong,.conf-resultado span,.conf-resultado small{display:block}
+.conf-resultado span{font-weight:600;margin:.15rem 0}
+.conf-resultado small{opacity:.85}
+#conf-texto p{line-height:1.55}
