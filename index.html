@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caminhada Bíblica 4ª IPB Caruaru 2027</title>
+<meta name="description" content="Ler a Bíblia inteira em 2027 com a 4ª Igreja Presbiteriana de Caruaru-PE: leitura diária, planos, Bíblia livre e Hinário Novo Cântico.">
+<meta name="theme-color" content="#e7f4ef">
+<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light only">
+<script>try{localStorage.removeItem("tema");document.documentElement.style.colorScheme="light";}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<link rel="stylesheet" href="styles.css?v=20261224-caruaru">
+</head>
+<body>
+<div class="faixa-logo">
+  <img class="logo" src="logo-caruaru.png" alt="4ª Igreja Presbiteriana de Caruaru">
+  <button id="abrir-menu" class="hamburguer" type="button" aria-label="Abrir menu">☰</button>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="subtitulo">VAMOS CAMINHAR JUNTOS POR TODA A ESCRITURA ESTE ANO. COMECE SUA LEITURA AGORA!</p>
+    <nav class="acoes">
+      <button class="grande primario" data-ir="hoje" type="button">Abra o seu plano anual aqui <span>⟶</span></button>
+      <div class="acoes-grade">
+        <button class="grande" data-ir="instalar-secao" type="button">Veja como baixar no celular <span>⟶</span></button>
+        <button class="grande" data-ir="planos" type="button">Teste outros planos de leitura <span>⟶</span></button>
+        <button class="grande" data-ir="livre" type="button">Bíblia para leitura <span>⟶</span></button>
+        <button class="grande" data-ir="hinario" type="button">Hinário Novo Cântico <span>⟶</span></button>
+        <button class="grande" data-ir="como-fazer" type="button">Como fazer a leitura diariamente <span>⟶</span></button>
+      </div>
+    </nav>
+    <div class="comeca"><strong id="comeca-titulo">Começa em 1º de janeiro de 2027</strong><span class="detalhe">Dia 1: Gênesis 1–2 + Mateus 1. Prepare sua Bíblia e venha caminhar conosco.</span></div>
+    <div id="proximo-culto" class="proximo"></div>
+    <div id="aniversariantes-semana" class="semana"></div>
+  </div>
+</header>
+
+<aside id="menu-lateral" class="menu-lateral" aria-label="Menu">
+  <button id="fechar-menu" class="fechar-menu" type="button" aria-label="Fechar menu">✕</button>
+  <p class="menu-titulo">4ª Igreja Presbiteriana<small>de Caruaru-PE</small></p>
+  <form id="busca-rapida-form" class="busca-rapida">
+    <input id="busca-rapida" type="search" placeholder="🔍 Buscar hino: 243, nome…" aria-label="Busca rápida de hino">
+    <button class="primario" type="submit">Buscar</button>
+  </form>
+  <nav>
+    <button data-ir="hoje" type="button"><span class="menu-icone">☀️</span>Hoje</button>
+    <button data-ir="livre" type="button"><span class="menu-icone">📖</span>Bíblia livre</button>
+    <button data-ir="hinario" type="button"><span class="menu-icone">🎵</span>Hinário Novo Cântico</button>
+    <button data-ir="planos" type="button"><span class="menu-icone">🗂️</span>Outros planos</button>
+    <button data-ir="agenda" type="button"><span class="menu-icone">🗓️</span>Agenda</button>
+    <button data-ir="aniversariantes" type="button"><span class="menu-icone">🎂</span>Aniversariantes</button>
+    <button data-ir="lembrete" type="button"><span class="menu-icone">🔔</span>Lembrete</button>
+    <button data-ir="pastores" type="button"><span class="menu-icone">⛪</span>Galeria dos pastores</button>
+    <button data-ir="fotos" type="button"><span class="menu-icone">🖼️</span>Fotos da igreja</button>
+    <button data-ir="instalar-secao" type="button"><span class="menu-icone">📲</span>Baixar no celular</button>
+    <button data-ir="como-fazer" type="button"><span class="menu-icone">❓</span>Como fazer a leitura</button>
+    <button data-ir="contato" type="button"><span class="menu-icone">📍</span>Contato</button>
+  </nav>
+  <p class="menu-rodape">Rua Antenor Navarro, 58 · Petrópolis · Caruaru-PE</p>
+</aside>
+<div id="menu-fundo" class="menu-fundo" hidden></div>
+
+<main>
+  <section id="versiculo-mes" class="secao versiculo-mes">
+    <p class="versiculo-texto">“E eis uma voz dos céus, dizendo: Este é o meu Filho amado, em quem me agrado.”</p>
+    <p class="versiculo-ref">Mateus 3.17</p>
+    <button id="copiar-versiculo" type="button">Copiar versículo</button>
+  </section>
+
+  <section id="hoje" class="secao leitura-destaque">
+    <div id="leitura-fechada">
+      <button class="comece-leitura" data-abrir="leitura" type="button">
+        <span class="comece-eyebrow">📖 LEITURA BÍBLICA ANUAL 2027</span>
+        <strong>COMECE AGORA SUA LEITURA DIÁRIA AQUI</strong>
+        <small id="leitura-resumo">Leitura do dia</small>
+        <small id="leitura-progresso-resumo" class="comece-progresso"></small>
+        <small id="leitura-sequencia" class="comece-sequencia"></small>
+      </button>
+      <div id="retomada" class="retomada" hidden></div>
+      <div id="celebracao" class="celebracao" hidden></div>
+    </div>
+    <div id="leitura-aberta" hidden>
+      <h2 id="titulo-dia">Leitura do dia</h2>
+      <div class="controles">
+        <button id="dia-anterior" type="button">← Dia anterior</button>
+        <input id="data" type="date" min="2027-01-01" max="2027-12-31" aria-label="Escolher a data">
+        <button id="dia-seguinte" type="button">Dia seguinte →</button>
+        <span class="fonte"><button id="fonte-menor" type="button" aria-label="Diminuir a letra">A−</button><button id="fonte-maior" type="button" aria-label="Aumentar a letra">A+</button></span>
+        <button class="fechar-bloco" data-fechar="leitura" type="button">Fechar leitura</button>
+      </div>
+      <p id="progresso-anual" class="progresso"></p>
+      <div id="conteudo-dia"><p>Carregando a leitura…</p></div>
+      <button id="li-hoje" class="grande primario" type="button">✓ Li hoje</button>
+      <button class="fechar-bloco" data-fechar="leitura" type="button">Fechar leitura</button>
+    </div>
+  </section>
+
+  <section id="busca-unica" class="secao busca-unica">
+    <form id="busca-unica-form" class="busca">
+      <input id="busca-unica-input" type="search" placeholder="🔍 João 3.16 · hino 243 · aniversariante…" aria-label="Busca rápida: referência, hino ou aniversariante">
+      <button class="primario" type="submit">Buscar</button>
+    </form>
+    <p id="busca-unica-msg" class="busca-unica-msg" hidden></p>
+  </section>
+
+  <section id="memorizar" class="secao">
+    <h2>Versículo para memorizar</h2>
+    <div id="conteudo-memorizar"><p>Carregando o versículo da semana…</p></div>
+  </section>
+
+  <section id="reflexao" class="secao">
+    <h2>Pergunta de reflexão do dia</h2>
+    <div id="conteudo-reflexao"></div>
+  </section>
+
+  <section id="hinario" class="secao">
+    <div id="hinario-aberto">
+      <h2>Hinário Novo Cântico</h2>
+      <form id="busca-hino-form" class="busca">
+        <input id="busca-hino" type="search" placeholder="Número, nome, tema ou palavra da letra" aria-label="Buscar hino">
+        <button class="primario" type="submit">Buscar</button>
+      </form>
+      <div class="controles">
+        <select id="tema-hino" aria-label="Escolher o tema"></select>
+        <button class="fechar-bloco" data-fechar="hinario" type="button">Fechar hinário</button>
+      </div>
+      <div id="resultados-hinos"></div>
+      <div id="conteudo-hino"></div>
+    </div>
+    <div id="hinario-fechado" class="barrinha" hidden>
+      <span>🎵 Hinário Novo Cântico</span>
+      <button class="primario" data-abrir="hinario" type="button">Abrir hinário</button>
+    </div>
+  </section>
+
+  <section id="planos" class="secao">
+    <h2>Outros planos de leitura</h2>
+    <p>A Caminhada anual continua sendo o plano principal. Se quiser, escolha um destes planos sequenciados, com leitura diária e progresso próprios.</p>
+    <div id="lista-planos"></div>
+    <div id="conteudo-plano"></div>
+  </section>
+
+  <section id="livre" class="secao">
+    <h2>Bíblia para leitura</h2>
+    <p>Leia qualquer livro e capítulo, independente dos planos.</p>
+    <form id="busca-form" class="busca">
+      <input id="busca" type="search" placeholder="Ex.: João 3.16" aria-label="Buscar por referência">
+      <button class="primario" type="submit">Buscar</button>
+    </form>
+    <div class="controles">
+      <select id="livro" aria-label="Escolher o livro"></select>
+      <select id="capitulo" aria-label="Escolher o capítulo"></select>
+    </div>
+    <div id="conteudo-livre"><p>Escolha um livro para começar.</p></div>
+    <div class="controles">
+      <button id="cap-anterior" type="button">← Capítulo anterior</button>
+      <button id="cap-seguinte" type="button">Capítulo seguinte →</button>
+    </div>
+  </section>
+
+
+  <section id="agenda" class="secao agenda-secao">
+    <h2>Agenda da semana</h2>
+    <ul class="agenda">
+      <li><span>Domingo</span><strong>9h</strong><span>Escola Bíblica Dominical</span></li>
+      <li><span>Domingo</span><strong>19h</strong><span>Culto Vespertino</span></li>
+      <li><span>Quarta</span><strong>19h30</strong><span>Culto de Oração e Doutrina</span></li>
+    </ul>
+    <p class="agenda-nota">Rua Antenor Navarro, 58 — Petrópolis, Caruaru-PE</p>
+  </section>
+
+  <section id="aniversariantes" class="secao">
+    <h2>Aniversariantes da semana</h2>
+    <div id="lista-semana"></div>
+    <button id="ver-mes" type="button">Ver o mês todo</button>
+    <div id="mes-todo" hidden>
+      <div class="controles">
+        <select id="mes-aniversariantes" aria-label="Escolher o mês"></select>
+      </div>
+      <div id="lista-aniversariantes"></div>
+    </div>
+  </section>
+
+  <section id="como-fazer" class="secao">
+    <h2>Como fazer a leitura diariamente</h2>
+    <p>Abra o plano anual, leia a porção do Antigo e do Novo Testamento do dia, leia a explicação breve e ore pelos 3 motivos. Depois toque em “Li hoje”. Se atrasar, não desanime: continue de onde parou, um dia de cada vez.</p>
+  </section>
+
+  <section id="lembrete" class="secao">
+    <h2>Lembrete de leitura</h2>
+    <p>Escolha o horário e baixe o lembrete diário para a agenda do seu celular.</p>
+    <div class="controles">
+      <input id="hora-lembrete" type="time" value="06:00" aria-label="Horário do lembrete">
+      <button id="baixar-lembrete" class="primario" type="button">Baixar lembrete</button>
+      <a id="google-lembrete" class="botao" target="_blank" rel="noopener" href="#">Adicionar no Google Agenda</a>
+    </div>
+  </section>
+
+  <section id="instalar-secao" class="secao">
+    <h2>Baixar como programa no celular</h2>
+    <p>Toque no botão e instale na tela inicial para abrir como um aplicativo.</p>
+    <button class="grande primario" id="instalar" type="button">⬇️ Baixar como programa no celular</button>
+  </section>
+
+
+
+
+
+  <section id="pastores" class="secao">
+    <h2>⛪ Galeria dos pastores</h2><p class="galeria-dica">Arraste para o lado · toque numa foto para ampliar e baixar.</p>
+    <div class="galeria-grade" data-galeria>
+      <figure><img src="fotos/pastor-helon-da-rocha-gouveia.jpg" alt="Helon da Rocha Gouveia (1983–1986)" loading="lazy"><figcaption>Helon da Rocha Gouveia<br><small>1983–1986</small></figcaption></figure>
+      <figure><img src="fotos/pastor-wilson-bezerra-lins.jpg" alt="Wilson Bezerra Lins (1987)" loading="lazy"><figcaption>Wilson Bezerra Lins<br><small>1987</small></figcaption></figure>
+      <figure><img src="fotos/pastor-jailson-estevao-dos-santos.jpg" alt="Jailson Estevão dos Santos (1988)" loading="lazy"><figcaption>Jailson Estevão dos Santos<br><small>1988</small></figcaption></figure>
+      <figure><img src="fotos/pastor-carlos-alberto.jpg" alt="Carlos Alberto (1989–1990)" loading="lazy"><figcaption>Carlos Alberto<br><small>1989–1990</small></figcaption></figure>
+      <figure><img src="fotos/pastor-ezequiel-ozanan.jpg" alt="Ezequiel Ozanan (1991–1993)" loading="lazy"><figcaption>Ezequiel Ozanan<br><small>1991–1993</small></figcaption></figure>
+      <figure><img src="fotos/pastor-gilberto-henrique-pereira.jpg" alt="Gilberto Henrique Pereira (1994–1996)" loading="lazy"><figcaption>Gilberto Henrique Pereira<br><small>1994–1996</small></figcaption></figure>
+      <figure><img src="fotos/pastor-marcilio-domingos-gama.jpg" alt="Marcílio Domingos Gama (1997–2002)" loading="lazy"><figcaption>Marcílio Domingos Gama<br><small>1997–2002</small></figcaption></figure>
+      <figure><img src="fotos/pastor-fabio-jose-brasileiro.jpg" alt="Fábio José Brasileiro (2003–2008)" loading="lazy"><figcaption>Fábio José Brasileiro<br><small>2003–2008</small></figcaption></figure>
+      <figure><img src="fotos/pastor-adailton-pereira-dos-santos.jpg" alt="Adailton Pereira dos Santos (2009–2010)" loading="lazy"><figcaption>Adailton Pereira dos Santos<br><small>2009–2010</small></figcaption></figure>
+      <figure><img src="fotos/pastor-francisco-sergio-de-s-lima.jpg" alt="Francisco Sérgio de S. Lima (2011–2014)" loading="lazy"><figcaption>Francisco Sérgio de S. Lima<br><small>2011–2014</small></figcaption></figure>
+      <figure><img src="fotos/pastor-semerson-barros-da-silva.jpg" alt="Semerson Barros da Silva (2015–2026)" loading="lazy"><figcaption>Semerson Barros da Silva<br><small>2015–2026</small></figcaption></figure>
+      <figure><img src="fotos/pastor-claudemir-lopes.jpg" alt="Claudemir Lopes (ATUAL)" loading="lazy"><figcaption>Claudemir Lopes<br><small>ATUAL</small></figcaption></figure>
+    </div>
+    <p class="galeria-frase">“O que segue a justiça e a bondade achará a vida, a justiça e a honra.” Pv 21:21<br><strong>SOMOS GRATOS A DEUS POR VOSSAS VIDAS!</strong></p>
+  </section>
+
+  <section id="fotos" class="secao">
+    <h2>🖼️ Fotos da igreja</h2><p class="galeria-dica">Arraste para o lado · toque numa foto para ampliar e baixar.</p>
+    <div class="galeria-grade galeria-fotos" data-galeria>
+      <figure><img src="fotos/pastor-pregando.jpg" alt="Pr. Claudemir Lopes" loading="lazy"><figcaption>Pr. Claudemir Lopes</figcaption></figure>
+      <figure><img src="fotos/congregacao-templo.jpg" alt="Nossa congregação" loading="lazy"><figcaption>Nossa congregação</figcaption></figure>
+      <figure><img src="fotos/fachada.jpg" alt="Fachada da igreja" loading="lazy"><figcaption>Fachada da igreja</figcaption></figure>
+      <figure><img src="fotos/fachada-frontal.jpg" alt="Fachada da igreja" loading="lazy"><figcaption>Fachada da igreja</figcaption></figure>
+      <figure><img src="fotos/fachada-clara.jpg" alt="Fachada da igreja" loading="lazy"><figcaption>Fachada da igreja</figcaption></figure>
+      <figure><img src="fotos/culto.jpg" alt="Culto na igreja" loading="lazy"><figcaption>Culto na igreja</figcaption></figure>
+      <figure><img src="fotos/congregacao.jpg" alt="Nossa congregação" loading="lazy"><figcaption>Nossa congregação</figcaption></figure>
+      <figure><img src="fotos/congregacao-louvor.jpg" alt="Louvor na igreja" loading="lazy"><figcaption>Louvor na igreja</figcaption></figure>
+      <figure><img src="fotos/jardim.jpg" alt="Jardim da igreja" loading="lazy"><figcaption>Jardim da igreja</figcaption></figure>
+      <figure><img src="fotos/portal.jpg" alt="Portal da igreja" loading="lazy"><figcaption>Portal da igreja</figcaption></figure>
+      <figure><img src="fotos/pastor-claudemir.jpg" alt="Pr. Claudemir Lopes" loading="lazy"><figcaption>Pr. Claudemir Lopes</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="contato" class="secao">
+    <h2>Contato</h2>
+    <p><strong>4ª Igreja Presbiteriana de Caruaru-PE</strong><br>Rua Antenor Navarro, 58 — Petrópolis, Caruaru-PE · CEP 55.030-450<br>Pastor: Pr. Claudemir Lopes · Instagram @4ipcaruaru</p>
+    <div class="contatos-icones">
+      <a href="https://wa.me/5587981557249" target="_blank" rel="noopener" aria-label="WhatsApp da igreja"><span>💬</span><small>WhatsApp</small></a>
+      <a href="https://www.instagram.com/4ipcaruaru" target="_blank" rel="noopener" aria-label="Instagram da igreja"><span>📷</span><small>Instagram</small></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Antenor+Navarro%2C+58%2C+Petr%C3%B3polis%2C+Caruaru-PE" target="_blank" rel="noopener" aria-label="Endereço da igreja"><span>📍</span><small>Endereço</small></a>
+      <a href="mailto:4ipbcaruaru@gmail.com" aria-label="E-mail da igreja"><span>✉️</span><small>E-mail</small></a>
+      <a href="https://www.youtube.com/channel/UCA_M-5L7uDg9IwnaIg-VlFQ" target="_blank" rel="noopener" aria-label="YouTube da igreja"><span>▶️</span><small>YouTube</small></a>
+    </div>
+    <a class="canal-youtube" href="https://www.youtube.com/channel/UCA_M-5L7uDg9IwnaIg-VlFQ" target="_blank" rel="noopener">
+      <img src="youtube-canal.jpg" alt="Canal da 4ª Igreja Presbiteriana de Caruaru no YouTube" loading="lazy">
+      <span class="canal-texto"><strong>Acesse nosso canal</strong><small>Quarta Igreja Presbiteriana de Caruaru · toque para abrir no YouTube</small></span>
+      <span class="canal-play">▶</span>
+    </a>
+  </section>
+</main>
+
+<button id="voltar-topo" class="voltar-topo" type="button" aria-label="Voltar ao início" hidden>↑</button>
+<a id="atalho-leitura" class="atalho-leitura" href="#hoje" hidden>📖 Leitura de hoje</a>
+
+<div id="barra-compartilhar" class="barra" hidden>
+  <span id="selecionados"></span>
+  <button id="compartilhar" type="button">Compartilhar</button>
+  <button id="copiar" type="button">Copiar texto</button>
+  <a id="whatsapp" class="botao" target="_blank" rel="noopener" href="#">WhatsApp</a>
+  <button id="cartao" type="button">Baixar cartão</button>
+  <button id="limpar" type="button">Limpar</button>
+</div>
+
+<footer>
+  <p>Este é um projeto da 4ª Igreja Presbiteriana de Caruaru de leitura bíblica anual. <a href="https://is.gd/4ipbcaruaru">is.gd/4ipbcaruaru</a></p>
+  <p class="credito">Texto bíblico: Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles, fevereiro de 2018. Licença Creative Commons Atribuição 4.0 Brasil (CC BY 4.0). Fonte do texto: getBible (api.getbible.net), a partir do projeto Bíblia Livre.</p>
+  <p class="credito">Hinário Novo Cântico: direitos de publicação da editora Cultura Cristã; letras conforme a edição em e-book de novocantico.com.br, publicada com permissão do Conselho de Hinologia, Hinódia e Música da IPB.</p>
+  <p class="credito">Vídeos de introdução dos livros: Projeto Bíblico (BibleProject em português), apenas por link para o YouTube.</p>
+</footer>
+
+<script src="data.js?v=20261224-caruaru"></script>
+<script src="hymns.js?v=20261224-caruaru"></script>
+<script src="app.js?v=20261224-caruaru"></script>
+</body>
+</html>
