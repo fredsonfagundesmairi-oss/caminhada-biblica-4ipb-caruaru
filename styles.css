@@ -292,3 +292,10 @@ button,.botao{transition:transform .12s ease,border-color .15s ease,background-c
 .agenda-destaque .agenda li span:last-child{color:#ffffff}
 .agenda-destaque .agenda-nota{color:#d3efe2;opacity:1}
 .agenda-destaque .agenda-nota strong{color:#f0c268}
+
+/* Ações só com ícones (menos texto na tela) */
+.cartao-acoes{gap:.6rem}
+.cartao-acoes a.acao-icone{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;background:#ffffff url('fundo-cartao.png') 0 0/48px 48px repeat;border:1.5px solid var(--dourado-vivo)}
+.cartao-acoes a.acao-icone img{width:34px;height:34px;object-fit:contain;display:block}
+.icone-inline{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.18em}
+.parabens{font-size:1.05rem;line-height:1;padding:.32em .5em}
